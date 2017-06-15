@@ -88,3 +88,14 @@ If you have added `module use -a $HOME/mymodules` line to your `/.bash_profile` 
 
 Usage of modules is highly recommended since there are many updates to albacore and this can help you maintain all versions of albacore for your need and use as required. Please see `albacore_poretools.sh` for how to run these two software in tandem to get fastq and fasta files.
 
+### Creating new directories for shared resources
+ All new directories created that need to be shared by all members of the group should have appropriate `rwx` permissions. Therefore, we will be using [setfacl](http://linuxcommand.org/man_pages/setfacl1.html) access control utility. I have taken the liberty to create `software` (for binaries), `packages` (for downloaded package src), `modules` (for modules), and `reference` (for reference datasets). Following commands ensure that new directories are created and appropriate permission set for future use. 
+
+```
+newdir=/short/nk44/software
+mkdir $newdir
+chmod -R g+s $newdir ## to attach the sticky bit (don't know what it means but is recommended @ http://tinyurl.com/mbggvm4)
+chmod -R g+rwx $newdir ## to change the permissions of files to make it group read/write/executable
+setfacl -R -m g::rwx $newdir ## set access control for existing files
+setfacl -d -m g::rwx $newdir ## set default access control for new files/directories
+```
