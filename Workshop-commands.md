@@ -42,7 +42,8 @@ done
 ```
 for ((i=0;i<=10;i++))
 do
-tar -czf LastName_FlowCellID_RunID_LibKit_$i.tar.gz /Library/MinKNOW/data/reads/XXXXXXXXXXXX/fast5/$i .
+tar -czf LastName_FlowCellID_RunID_LibKit_$i.tar.gz \
+/Library/MinKNOW/data/reads/XXXXXXXXXXXX/fast5/$i .
 done
 ```
 ###### NOTES:
