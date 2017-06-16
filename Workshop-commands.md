@@ -75,3 +75,9 @@ cat input.fasta | awk '$0 ~ ">" {print c; c=0;printf substr($0,2,100) "\t"; } $0
 tar -xf archive.tar.gz */*/*.fasta
 ```
 This should create a directory structure too with the fasta file inside it.
+
+###### Get summary statistics of fasta file
+```
+perl -lne 'if($_=~/>/){push(@l,length($s));$s="";}else{$s.=$_;$total+=length($_);$gc+=$_=~tr/[GC]//;$ncount+=$_=~tr/N//;}END{push(@l,length($s));shift@l;@l=sort{$b<=>$a}@l;print"Total length of all contigs = $total bp";print"Total number of contigs = ".scalar(@l);print"GC percent=".(($gc*100)/$total)."%";print"Number of Ns in all contigs = $ncount";print"Mean contig length=".($total/scalar(@l))." bp";print"Median contig length = ".($l[int(scalar(@l)/2)])." bp";print"Longest contig length = $l[0] bp";print"Shortest contig length = $l[$#l] bp";$n9p=0;$n5p=0;foreach(@l){$n+=$_;if($n>=$total*0.5 && $n5p==0){print"N50 = $_ bp";$n5p=1}elsif($n>=$total*0.9 && $n9p==0){print"N90 = $_ bp";$n9p=1}}}' INPUT.FASTA
+```
+NOTE: Change INPUT.FASTA to your file name.
