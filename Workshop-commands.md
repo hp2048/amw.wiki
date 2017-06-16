@@ -84,6 +84,10 @@ NOTE: Change INPUT.FASTA to your file name.
 
 ###### Get sequences larger than 100000 KB for blasting
 ```
+##Count reads greater than 100000 in length
+perl -lne 'if($_=~/(>.*)/){$h=$1}else{$s=$_; $seq{$h}=$s if (length($s)>100000)} END { map { print "$_\n$seq{$_}" } keys %seq }' INPUT.fasta | grep -c '>'
+##If the number is between 2-10 then stick with it and go to the next command
+##if the number is 0 then try reducing the 100000 to something smaller and see if you can get numbers between 2-10 for blasting
 perl -lne 'if($_=~/(>.*)/){$h=$1}else{$s=$_; $seq{$h}=$s if (length($s)>100000)} END { map { print "$_\n$seq{$_}" } keys %seq }' INPUT.fasta >output.verylong.fasta
 ```
 NOTE: Change the number 100000 to a smaller/bigger number 
