@@ -20,21 +20,27 @@ done
 ```
 ##### Running albacore for .tar.gz files
 ```
-for i in `ls /short/nk44/minion_upload/*/raw_data/*.tar.gz`
+for i in `ls /short/nk44/minion_upload/*/raw_data/*.tar.gz `
  do 
- dataid=`basename $i .tar.gz`
- libkit=`echo $dataid | cut -f4 -d '_'`
- outputdir=`echo $i | cut -f1-5 -d '/'`/basecalled_data
- qsub -P nk44 \
+ dataid=`basename $i .tar.gz`; libkit=`echo $dataid | cut -f4 -d '_'`
+ outputdir=`echo $i | cut -f1-5 -d '/'`/basecalled_data 
+ config=/short/nk44/software/albacore/1.2.1/lib/python3.5/site-packages/albacore/data_versioned/r95_450bps_linear.cfg
+ if [[ $libkit == "SQK-LSK308" ]]
+  then 
+  config=/short/nk44/software/albacore/1.2.1/lib/python3.5/site-packages/albacore/data_versioned/r95_450bps_1dsq.cfg 
+ fi 
+
+ qsub \
+ -P nk44 \
  -o $outputdir/ \
  -N $dataid \
  -j oe \
  -q normal \
- -l walltime=00:30:00 \
+ -l walltime=00:30:00  \
  -l mem=12000MB \
  -l ncpus=16 \
  -l jobfs=100GB \
- -v dataid=$dataid,inputfile=$i,outputdir=$outputdir,flowcell=FLO-MIN107,libkit=$libkit,configfile=r95_450bps_linear.cfg \
+ -v dataid=$dataid,inputfile=$i,outputdir=$outputdir,flowcell=FLO-MIN107,libkit=$libkit,configfile=$config \
  runAlbacore.sh
 done
 ```
