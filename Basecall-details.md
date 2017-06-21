@@ -9,6 +9,4 @@ We are releasing an updated version of Albacore (v1.2.2). Features of this relea
 2. Minor bug fixes for software crashes
 3. A reduction in the permitted time between strands when classifying a 1D^2 read. Previously a 1s window was used, this has now been reduced to 0.3s with the result that fewer false positives should now be identified.
 ```
-It was obvious that 1D^2 base calling had to be redone. So all 1D^2 libraries now have been processed using v1.2.2. For the remaining ones, v1.2.1 has been used.
-
-I will run v1.2.2 on one of the rapid and one of the 1D libraries when I get a chance and compare fastq summary stats to see if any different results are obtained.
+It was obvious that 1D^2 base calling had to be redone. Once I get the new version running on NCI and if I have time and enough incentives then I may end up calling 1D^2 again. Otherwise current results are using v1.2.1.
