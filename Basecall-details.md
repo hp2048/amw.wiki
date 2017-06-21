@@ -1,1 +1,14 @@
 Refer to the basic information provided [here](https://community.nanoporetech.com/protocols/albacore-offline-basecalli/v/abec_2003_v1_revt_29nov2016/how-the-data-are-processed).
+
+All base calling was performed using Albacore v1.2.1. However, Nanopore released v1.2.2 on the night of when I finished the base calling for all .tar.gz files. Release notes for v1.2.2 stated:
+```
+Albacore v1.2.2 release
+Dear Nanopore Community,
+We are releasing an updated version of Albacore (v1.2.2). Features of this release are:
+1. Support for new chemistry
+2. Minor bug fixes for software crashes
+3. A reduction in the permitted time between strands when classifying a 1D^2 read. Previously a 1s window was used, this has now been reduced to 0.3s with the result that fewer false positives should now be identified.
+```
+It was obvious that 1D^2 base calling had to be redone. So all 1D^2 libraries now have been processed using v1.2.2. For the remaining ones, v1.2.1 has been used.
+
+I will run v1.2.2 on one of the rapid and one of the 1D libraries when I get a chance and compare fastq summary stats to see if any different results are obtained.
