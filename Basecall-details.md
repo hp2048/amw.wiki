@@ -14,6 +14,10 @@ It was obvious that 1D^2 base calling had to be redone. Once I get the new versi
 
 Base called fast(a|q) files were merged using following command:
 ```
-for i in `ls /short/nk44/minion_upload/*/basecalled_data/reads/*.fasta`; do outname=`echo $i | cut -f1-6 -d '/'`/`basename $i | cut -f1,2,4 -d '_'`.fasta; cat $i >> $outname; done
+for i in `ls /short/nk44/minion_upload/*/basecalled_data/reads/*.fasta`
+ do
+ outname=`echo $i | cut -f1-6 -d '/'`/`basename $i | cut -f1,2,4 -d '_'`.fasta
+ cat $i >> $outname
+done
 ```
 
