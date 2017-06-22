@@ -10,3 +10,10 @@ We are releasing an updated version of Albacore (v1.2.2). Features of this relea
 3. A reduction in the permitted time between strands when classifying a 1D^2 read. Previously a 1s window was used, this has now been reduced to 0.3s with the result that fewer false positives should now be identified.
 ```
 It was obvious that 1D^2 base calling had to be redone. Once I get the new version running on NCI and if I have time and enough incentives then I may end up calling 1D^2 again. Otherwise current results are using v1.2.1.
+
+
+Base called fast(a|q) files were merged using following command:
+```
+for i in `ls /short/nk44/minion_upload/*/basecalled_data/reads/*.fasta`; do outname=`echo $i | cut -f1-6 -d '/'`/`basename $i | cut -f1,2,4 -d '_'`.fasta; cat $i >> $outname; done
+```
+
