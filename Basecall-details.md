@@ -19,5 +19,10 @@ for i in `ls /short/nk44/minion_upload/*/basecalled_data/reads/*.fasta`
  outname=`echo $i | cut -f1-6 -d '/'`/`basename $i .fasta | cut -f1,2,4 -d '_'`.fasta
  cat $i >> $outname
 done
+for i in `ls /short/nk44/minion_upload/*/basecalled_data/reads/*.fastq`
+ do
+ outname=`echo $i | cut -f1-6 -d '/'`/`basename $i .fastq | cut -f1,2,4 -d '_'`.fastq
+ cat $i >> $outname
+done
 ```
 
