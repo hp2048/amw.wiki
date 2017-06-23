@@ -1,23 +1,3 @@
-##### Running albacore for .zip files
-```
-for i in `ls /short/nk44/minion_upload/*/raw_data/*.zip`
- do 
- dataid=`basename $i .zip`
- libkit=`echo $dataid | cut -f4 -d '_'`
- outputdir=`echo $i | cut -f1-5 -d '/'`/basecalled_data
- qsub -P nk44 \
- -o $outputdir/ \
- -N $dataid \
- -j oe \
- -q normal \
- -l walltime=00:30:00 \
- -l mem=12000MB \
- -l ncpus=16 \
- -l jobfs=100GB \
- -v dataid=$dataid,inputfile=$i,outputdir=$outputdir,flowcell=FLO-MIN107,libkit=$libkit,configfile=r95_450bps_linear.cfg \
- runAlbacore.sh
-done
-```
 ##### Running albacore for .tar.gz files
 ```
 for i in `ls *.tar.gz`
@@ -41,6 +21,9 @@ for i in `ls *.tar.gz`
   runAlbacore.sh
 done
 ```
+
+*.zip files were similarly processed too.
+
 ##### Creating archive files on Mac
 ```
 for ((i=0;i<=10;i++))
