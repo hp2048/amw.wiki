@@ -1,3 +1,4 @@
+#### Base call using albacore v1.2.1:
 Refer to the basic information provided [here](https://community.nanoporetech.com/protocols/albacore-offline-basecalli/v/abec_2003_v1_revt_29nov2016/how-the-data-are-processed).
 
 All base calling was performed using Albacore v1.2.1. However, Nanopore released v1.2.2 on the night of when I finished the base calling for all .tar.gz files. Release notes for v1.2.2 stated:
@@ -9,8 +10,9 @@ We are releasing an updated version of Albacore (v1.2.2). Features of this relea
 2. Minor bug fixes for software crashes
 3. A reduction in the permitted time between strands when classifying a 1D^2 read. Previously a 1s window was used, this has now been reduced to 0.3s with the result that fewer false positives should now be identified.
 ```
-It was obvious that 1D^2 base calling had to be redone. Once I get the new version running on NCI and if I have time and enough incentives then I may end up calling 1D^2 again. Otherwise current results are using v1.2.1.
+It is obvious that 1D^2 base calling needs to be redone. Once I get the new version running on NCI and if I have time and enough incentives then I may end up calling 1D^2 again. Otherwise current results are using v1.2.1.
 
+One *.fastq and one *.fasta containing identical set of sequences were generated for each *.tar.gz and *.zip file that was uploaded. These files can be found at ftp://130.56.254.90/pub/minion_upload/`your_lastname`/basecalled_data/reads/.
 
 Base called fast(a|q) files were merged using following command:
 ```
@@ -25,6 +27,11 @@ for i in `ls /short/nk44/minion_upload/*/basecalled_data/reads/*.fastq`
  cat $i >> $outname
 done
 ```
+
+**All *.fasta and *.fastq files for each user were concatenated into merged usable file that can be found at ftp://130.56.254.90/pub/minion_upload/`your_lastname`/basecalled_data/.**
+
+I have generated summary statistics from *.fasta file and they can be found in a text file next to merged *.fasta file. Following is the tabular output for everyone's summary data.
+
 
 | FileName               | LibKit     | Lib Type | # of bases | # of sequences | GC% | Mean read length | Median read length | Longest read length | Shortest read length | N50   | N90  |
 |------------------------|------------|:--------:|-----------:|---------------:|----:|-----------------:|-------------------:|--------------------:|---------------------:|------:|-----:|
