@@ -26,18 +26,19 @@ for i in `ls *.tar.gz`
   libkit=`echo $dataid | cut -f4 -d '_'`
   outputdir=`echo $i | cut -f1-5 -d '/'`/basecalled_data
   config=/short/nk44/software/albacore/1.2.1/lib/python3.5/site-packages/albacore/data_versioned/r95_450bps_linear.cfg
+  threads=24
   qsub \
   -P nk44 \
   -o $outputdir/ \
   -N $dataid \
   -j oe \
-  -q normal \
+  -q normalbw \
   -l walltime=00:30:00 \
   -l mem=12000MB \
-  -l ncpus=16 \
+  -l ncpus=$threads \
   -l jobfs=100GB \
-  -v dataid=$dataid,inputfile=$i,outputdir=$outputdir,flowcell=FLO-MIN107,libkit=$libkit,configfile=$config \
-  /home/561/hrp561/test.sh
+  -v threads=$threads,dataid=$dataid,inputfile=$i,outputdir=$outputdir,flowcell=FLO-MIN107,libkit=$libkit,configfile=$config \
+  runAlbacore.sh
 done
 ```
 ##### Creating archive files on Mac
